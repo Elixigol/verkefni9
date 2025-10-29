@@ -1,5 +1,4 @@
-import { searchFrom } from "./lib/art.js";
-import { el } from "./lib/elements.js";
+import { searchFrom, showArtworkById } from "./lib/art.js";
 
 const artSearcher = document.querySelector(".art-searcher");
 
@@ -7,8 +6,7 @@ const id = new URLSearchParams(window.location.search).get("id");
 
 if (artSearcher instanceof HTMLElement) {
   if (id) {
-    const artworkEl = el("p", {}, "Sýna listaverk með id " + id);
-    artSearcher?.appendChild(artworkEl);
+      showArtworkById(id, artSearcher);
   } else {
     searchFrom(artSearcher);
   }

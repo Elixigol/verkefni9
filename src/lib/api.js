@@ -30,3 +30,31 @@ export async function search(query) {
     return null
   }
 }
+
+
+/**
+ * @param {number|string} id
+ * @returns {Promise<any|null>}
+ */
+export async function getArtwork(id) {
+  const url = `https://api.artic.edu/api/v1/artworks/${id}`;
+
+  console.time("kalla á artwork " + url);
+
+  try {
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      throw new Error('non 200 status');
+    }
+
+    const jsonResult = await response.json();
+
+    console.timeEnd("kalla á artwork " + url);
+
+    return jsonResult;
+  } catch (err) {
+    console.error("villa í fetch artwork", err);
+    return null;
+  }
+}
